@@ -1,0 +1,15 @@
+path,true_idx,true_label,BASELINE_KERAS_FP32_pred_idx,BASELINE_KERAS_FP32_pred_label,BASELINE_KERAS_FP32_confidence,BASELINE_KERAS_FP32_correct,BASELINE_TFLITE_FP32_pred_idx,BASELINE_TFLITE_FP32_pred_label,BASELINE_TFLITE_FP32_confidence,BASELINE_TFLITE_FP32_correct,BASELINE_TFLITE_INT8_FULL_PTQ_pred_idx,BASELINE_TFLITE_INT8_FULL_PTQ_pred_label,BASELINE_TFLITE_INT8_FULL_PTQ_confidence,BASELINE_TFLITE_INT8_FULL_PTQ_correct,QAT_TFLITE_INT8_pred_idx,QAT_TFLITE_INT8_pred_label,QAT_TFLITE_INT8_confidence,QAT_TFLITE_INT8_correct
+SPLIT_mendeley_clean_70_15_15_seed42\test\Black Rot\black rot359.jpg,0,Black Rot,0,Black Rot,0.51378566,1,0,Black Rot,0.51378936,1,0,Black Rot,0.60156250,1,1,ESCA,0.85546875,0
+SPLIT_mendeley_clean_70_15_15_seed42\test\Black Rot\black rot403.jpg,0,Black Rot,2,Healthy,0.48775116,0,2,Healthy,0.48775232,0,2,Healthy,0.57031250,0,0,Black Rot,0.91796875,1
+SPLIT_mendeley_clean_70_15_15_seed42\test\Black Rot\black rot443.jpg,0,Black Rot,0,Black Rot,0.48777035,1,0,Black Rot,0.48777109,1,0,Black Rot,0.48828125,1,3,Leaf Blight,0.51171875,0
+SPLIT_mendeley_clean_70_15_15_seed42\test\ESCA\esca029.jpg,1,ESCA,1,ESCA,0.72030342,1,1,ESCA,0.72030371,1,1,ESCA,0.72656250,1,3,Leaf Blight,0.53515625,0
+SPLIT_mendeley_clean_70_15_15_seed42\test\ESCA\esca114.jpg,1,ESCA,2,Healthy,0.44940114,0,2,Healthy,0.44939971,0,2,Healthy,0.55859375,0,1,ESCA,0.72265625,1
+SPLIT_mendeley_clean_70_15_15_seed42\test\ESCA\esca331.jpg,1,ESCA,2,Healthy,0.68505114,0,2,Healthy,0.68505329,0,2,Healthy,0.79687500,0,1,ESCA,0.79296875,1
+SPLIT_mendeley_clean_70_15_15_seed42\test\ESCA\esca770.jpg,1,ESCA,1,ESCA,0.36026186,1,1,ESCA,0.36026073,1,1,ESCA,0.32031250,1,2,Healthy,0.74218750,0
+SPLIT_mendeley_clean_70_15_15_seed42\test\Healthy\healthy857.jpg,2,Healthy,1,ESCA,0.79931766,0,1,ESCA,0.79931742,0,1,ESCA,0.64062500,0,2,Healthy,0.87500000,1
+SPLIT_mendeley_clean_70_15_15_seed42\test\Leaf Blight\leaf blight009.jpg,3,Leaf Blight,0,Black Rot,0.54825097,0,0,Black Rot,0.54825205,0,0,Black Rot,0.49609375,0,3,Leaf Blight,0.91406250,1
+SPLIT_mendeley_clean_70_15_15_seed42\test\Leaf Blight\leaf blight057.jpg,3,Leaf Blight,2,Healthy,0.46358639,0,2,Healthy,0.46358553,0,2,Healthy,0.55078125,0,3,Leaf Blight,0.93359375,1
+SPLIT_mendeley_clean_70_15_15_seed42\test\Leaf Blight\leaf blight243.jpg,3,Leaf Blight,3,Leaf Blight,0.79506570,1,3,Leaf Blight,0.79506534,1,3,Leaf Blight,0.84375000,1,0,Black Rot,0.70703125,0
+SPLIT_mendeley_clean_70_15_15_seed42\test\Leaf Blight\leaf blight301.jpg,3,Leaf Blight,2,Healthy,0.44761419,0,2,Healthy,0.44761443,0,2,Healthy,0.46875000,0,1,ESCA,0.66406250,0
+SPLIT_mendeley_clean_70_15_15_seed42\test\Leaf Blight\leaf blight397.jpg,3,Leaf Blight,2,Healthy,0.48108214,0,2,Healthy,0.48108104,0,2,Healthy,0.48437500,0,1,ESCA,0.61328125,0
+SPLIT_mendeley_clean_70_15_15_seed42\test\Leaf Blight\leaf blight457.jpg,3,Leaf Blight,1,ESCA,0.88148546,0,1,ESCA,0.88148499,0,1,ESCA,0.86718750,0,3,Leaf Blight,0.53906250,1

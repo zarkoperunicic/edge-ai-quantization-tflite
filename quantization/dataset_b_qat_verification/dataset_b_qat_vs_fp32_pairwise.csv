@@ -1,0 +1,2 @@
+reference_model,candidate_model,improved_samples,regressed_samples,net_gain_samples,same_prediction_samples,both_correct_samples,both_wrong_samples
+BASELINE_TFLITE_FP32,QAT_TFLITE_INT8,7,5,2,346,317,31

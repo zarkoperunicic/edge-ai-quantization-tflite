@@ -1,0 +1,6 @@
+model_name,backend,model_path,input_mode,input_dtype,input_quantization,accuracy,correct,total,load_status,alt_preprocess_accuracy,note
+BASELINE_KERAS_FP32,keras,artifacts\dataset_b\dataset_b_baseline_fp32.keras,raw_0_255,float32,n/a,0.894444,322,360,ok,,
+BASELINE_TFLITE_FP32,tflite,artifacts\dataset_b\tflite\dataset_b_baseline_fp32.tflite,raw_0_255,float32,"(scale=0.0, zero_point=0)",0.894444,322,360,ok,0.455556,
+BASELINE_TFLITE_INT8_FULL_PTQ,tflite,artifacts\dataset_b\tflite\dataset_b_baseline_int8_full_ptq.tflite,raw_0_255,float32,"(scale=0.0, zero_point=0)",0.886111,319,360,ok,0.455556,
+QAT_KERAS_FLOAT,keras_qat,artifacts\dataset_b\dataset_b_qat_fp32.keras,neg1_1,n/a,n/a,,0,0,failed,,"ValueError: Layer 'quantize_layer' expected 5 variables, but received 3 variables during loading. Expected: ['quantize_layer_min:0', 'quantize_layer_max:0', 'quantize_layer/quantize_layer_min:0', 'quantize_layer/quantize_layer_max:0', 'quantize_layer/optimizer_step:0']"
+QAT_TFLITE_INT8,tflite,artifacts\dataset_b\dataset_b_qat_int8.tflite,neg1_1,float32,"(scale=0.0, zero_point=0)",0.900000,324,360,ok,0.458333,

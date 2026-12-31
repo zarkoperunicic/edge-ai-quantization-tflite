@@ -1,0 +1,5 @@
+﻿dataset,class,total,train,val,test
+mendeley_clean,Black Rot,97,68,15,14
+mendeley_clean,ESCA,886,620,133,133
+mendeley_clean,Healthy,1093,765,164,164
+mendeley_clean,Leaf Blight,330,231,50,49

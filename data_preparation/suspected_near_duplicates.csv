@@ -1,0 +1,5 @@
+class	dataset_a	split_a	path_a	dataset_b	split_b	path_b	min_distance	type
+Leaf Blight	DATASET_mandeley	-	DATASET_mandeley\leaf blight\leaf blight035.jpg	DATASET_mandeley	-	DATASET_mandeley\leaf blight\leaf blight037.jpg	1	possible_both_flipped_duplicate
+Leaf Blight	DATASET_mandeley	-	DATASET_mandeley\leaf blight\leaf blight035.jpg	DATASET_mandeley	-	DATASET_mandeley\leaf blight\leaf blight038.jpg	1	possible_both_flipped_duplicate
+Leaf Blight	DATASET_mandeley	-	DATASET_mandeley\leaf blight\leaf blight036.jpg	DATASET_mandeley	-	DATASET_mandeley\leaf blight\leaf blight037.jpg	1	possible_both_flipped_duplicate
+Leaf Blight	DATASET_mandeley	-	DATASET_mandeley\leaf blight\leaf blight036.jpg	DATASET_mandeley	-	DATASET_mandeley\leaf blight\leaf blight038.jpg	1	possible_both_flipped_duplicate

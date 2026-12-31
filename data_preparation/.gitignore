@@ -1,0 +1,21 @@
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Lokalni IDE fajlovi
+.vscode/
+
+# Sirovi dataseti, očišćene slike, splitovi i karantin folderi
+DATASET_mandeley/
+Original Data_kaggle/
+KAGGLE_MERGED_CLEANING/
+SPLIT_kaggle_clean_70_15_15_seed42/
+SPLIT_mendeley_clean_70_15_15_seed42/
+quarantine_exact_duplicates/
+quarantine_kaggle_exact_duplicates/
+quarantine_kaggle_near_duplicates/
+
+# Ad-hoc pomoćni izlazi
+novo.py
+novo2.py
+tekst.txt

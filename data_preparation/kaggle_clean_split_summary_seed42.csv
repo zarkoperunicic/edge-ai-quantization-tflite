@@ -1,0 +1,5 @@
+﻿dataset,class,total,train,val,test
+kaggle_clean,Black Rot,1180,826,177,177
+kaggle_clean,ESCA,1383,968,208,207
+kaggle_clean,Healthy,2114,1480,317,317
+kaggle_clean,Leaf Blight,1076,753,162,161

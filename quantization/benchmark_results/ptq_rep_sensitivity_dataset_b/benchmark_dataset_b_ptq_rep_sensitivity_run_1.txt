@@ -1,0 +1,46 @@
+Dataset: B
+Split root: SPLIT_mendeley_clean_70_15_15_seed42
+Classes: ['Black Rot', 'ESCA', 'Healthy', 'Leaf Blight']
+Test samples: 360
+
+==============================
+MODEL: INT8_FULL_PTQ_REP50
+Path : artifacts\dataset_b\tflite\dataset_b_baseline_int8_full_ptq_rep50.tflite
+Size : 2.59 MB
+Latency avg : 3.00 ms
+Latency p50 : 2.92 ms
+Latency p95 : 3.34 ms
+RAM peak    : 346.8 MB (RSS)
+Test accuracy: 0.8833  (N=360)
+
+==============================
+MODEL: INT8_FULL_PTQ_REP100
+Path : artifacts\dataset_b\tflite\dataset_b_baseline_int8_full_ptq_rep100.tflite
+Size : 2.59 MB
+Latency avg : 3.03 ms
+Latency p50 : 2.93 ms
+Latency p95 : 3.69 ms
+RAM peak    : 346.8 MB (RSS)
+Test accuracy: 0.8889  (N=360)
+
+==============================
+MODEL: INT8_FULL_PTQ_REP200
+Path : artifacts\dataset_b\tflite\dataset_b_baseline_int8_full_ptq_rep200.tflite
+Size : 2.59 MB
+Latency avg : 2.98 ms
+Latency p50 : 2.98 ms
+Latency p95 : 3.34 ms
+RAM peak    : 346.8 MB (RSS)
+Test accuracy: 0.8861  (N=360)
+
+==============================
+MODEL: INT8_FULL_PTQ_REP500
+Path : artifacts\dataset_b\tflite\dataset_b_baseline_int8_full_ptq_rep500.tflite
+Size : 2.59 MB
+Latency avg : 3.02 ms
+Latency p50 : 3.03 ms
+Latency p95 : 3.61 ms
+RAM peak    : 346.6 MB (RSS)
+Test accuracy: 0.8833  (N=360)
+
+Done.

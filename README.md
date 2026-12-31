@@ -1,2 +1,110 @@
-# edge-ai-quantization-tflite
-Evaluating the impact of quantization on MobileNetV2 accuracy, inference latency and model size using TensorFlow Lite.
+# Edge AI Model Quantization with TensorFlow Lite
+
+This repository contains the experimental work conducted as part of
+my master's thesis on Edge AI model quantization in IoT systems.
+
+The project investigates how different quantization techniques affect
+the classification accuracy, inference latency and model size of
+MobileNetV2 using two grapevine disease image datasets.
+
+## Methods
+
+Five model variants were evaluated:
+
+- FP32 — baseline model
+- FP16 — post-training quantization
+- INT8 Dynamic — dynamic range quantization
+- INT8 Full — full integer post-training quantization (PTQ)
+- INT8 QAT — quantization-aware training (Dataset B only)
+
+The objective was to evaluate the trade-offs between predictive
+performance and computational efficiency.
+
+## Results
+
+Results are averaged across five independent benchmark runs.
+
+### Dataset A — Kaggle
+
+| Model | Accuracy (%) | P95 Latency (ms) | Size (MB) |
+|---|---:|---:|---:|
+| FP32 | 98.96 | 4.45 | 8.47 |
+| FP16 PTQ | 98.96 | 4.34 | 4.26 |
+| INT8 Dynamic | 98.84 | 93.34 | 2.39 |
+| INT8 Full PTQ | 98.72 | 3.56 | 2.59 |
+
+### Dataset B — Mendeley
+
+| Model | Accuracy (%) | P95 Latency (ms) | Size (MB) |
+|---|---:|---:|---:|
+| FP32 | 89.44 | 4.79 | 8.47 |
+| FP16 PTQ | 89.44 | 4.41 | 4.26 |
+| INT8 Dynamic | 88.89 | 90.80 | 2.39 |
+| INT8 Full PTQ | 88.61 | 3.57 | 2.59 |
+| INT8 QAT | 90.00 | 3.58 | 2.59 |
+
+## Key Findings
+
+- Full integer quantization reduced model size by approximately
+  69% compared with the FP32 baseline.
+- FP16 quantization preserved classification accuracy on both
+  datasets while reducing model size by approximately 50%.
+- Quantization-aware training achieved the highest accuracy on
+  Dataset B, exceeding the FP32 baseline by 0.56 percentage points.
+- Dynamic range quantization resulted in significantly higher
+  inference latency in the tested environment.
+
+## Experimental Setup
+
+| Parameter | Value |
+|---|---|
+| Architecture | MobileNetV2 |
+| Framework | TensorFlow / TensorFlow Lite |
+| Inference backend | CPU (XNNPACK) |
+| Operating system | Windows 11 |
+| Batch size | 1 |
+| CPU threads | 4 |
+| Warm-up iterations | 50 |
+| Benchmark iterations | 500 |
+| Benchmark runs | 5 |
+| Random seed | 42 |
+
+## Data Preparation
+
+Both datasets were checked for exact and near-duplicate images
+before being split into training, validation and test sets.
+
+| Dataset | Training | Validation | Test | Total |
+|---|---:|---:|---:|---:|
+| Kaggle | 4,027 | 864 | 862 | 5,753 |
+| Mendeley | 1,684 | 362 | 360 | 2,406 |
+
+The data preparation scripts, duplicate detection reports and
+split manifests are included in the repository.
+
+## Repository Structure
+
+| Directory | Description |
+|---|---|
+| [quantization](./quantization/) | Model training, quantization, benchmarking and analysis |
+| [data_preparation](./data_preparation/) | Duplicate detection and dataset preparation |
+
+## Getting Started
+
+The [benchmark summaries](quantization/benchmark_results/tradeoff_analysis/) and [run logs](quantization/benchmark_results/) are available without downloading the datasets.
+
+```bash
+git clone https://github.com/zarkoperunicic/edge-ai-quantization-tflite.git
+cd edge-ai-quantization-tflite/quantization
+python -m pip install numpy matplotlib
+python 05_tradeoff_analysis.py --output-dir ../../analysis-preview
+```
+
+To train the models, follow the [data preparation guide](data_preparation/README.md) and the [training and quantization guide](quantization/README.md).
+
+## Limitations
+
+- Benchmarks were conducted in a desktop CPU environment.
+  Performance may differ on embedded and mobile devices.
+- Quantization-aware training was evaluated only on Dataset B.
+- Raw datasets and trained models are excluded due to their size.

@@ -1,0 +1,70 @@
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# IDE and OS files
+.vscode/
+.idea/
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
+
+# Data preparation inputs and outputs
+data_preparation/DATASET_mandeley/
+data_preparation/Original Data_kaggle/
+data_preparation/KAGGLE_MERGED_CLEANING/
+data_preparation/SPLIT_kaggle_clean_70_15_15_seed42/
+data_preparation/SPLIT_mendeley_clean_70_15_15_seed42/
+data_preparation/quarantine_exact_duplicates/
+data_preparation/quarantine_kaggle_exact_duplicates/
+data_preparation/quarantine_kaggle_near_duplicates/
+
+# Quantization datasets and models
+quantization/DATASET_mandeley/
+quantization/Grape Disease/
+quantization/KAGGLE_MERGED_CLEANING/
+quantization/Mendeley Data/
+quantization/Original Data/
+quantization/SPLIT_kaggle_clean_70_15_15_seed42/
+quantization/SPLIT_mendeley_clean_70_15_15_seed42/
+quantization/artifacts/
+quantization/artifacts_old_before_cleaning/
+
+# Model binaries
+*.h5
+*.keras
+*.tflite
+*.pt
+*.pth
+*.ckpt
+*.pb
+*.npz
+*.onnx
+*.pkl
+*.joblib
+
+# Local working files
+data_preparation/novo.py
+data_preparation/novo2.py
+data_preparation/tekst.txt
+quantization/novo.txt
+quantization/run1.txt
+quantization/run2.txt
+quantization/run3.txt
+quantization/tabelu za Dataset B.txt
+quantization/.codex
+
+# Temporary benchmark directories
+quantization/benchmark_results/tradeoff_analysis/asdsad/
+quantization/benchmark_results/tradeoff_analysis/New folder/
+quantization/benchmark_results/tradeoff_analysis/nnlnlnnlklnknklnklknl/
+
+# Keep local files in pre-migration directories ignored
+/Kvantizacija - AI zadatak/
+/provjera duplikata/

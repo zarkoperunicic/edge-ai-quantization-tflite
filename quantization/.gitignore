@@ -1,0 +1,53 @@
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Virtuelna okruženja
+venv/
+.venv/
+env/
+
+# Dataseti nisu dio Git repozitorijuma; preuzimaju se odvojeno.
+DATASET_mandeley/
+Grape Disease/
+KAGGLE_MERGED_CLEANING/
+Mendeley Data/
+Original Data/
+SPLIT_kaggle_clean_70_15_15_seed42/
+SPLIT_mendeley_clean_70_15_15_seed42/
+
+# Trenirani model artefakti su preveliki za običan Git.
+artifacts/
+artifacts_old_before_cleaning/
+
+# Binarni formati modela
+*.h5
+*.keras
+*.tflite
+*.pt
+*.pth
+*.ckpt
+*.pb
+*.npz
+
+# Privremeni test folderi unutar benchmark_results
+benchmark_results/tradeoff_analysis/asdsad/
+benchmark_results/tradeoff_analysis/New folder/
+benchmark_results/tradeoff_analysis/nnlnlnnlklnknklnklknl/
+
+# Privremeni konzolni izlazi i lokalni pomoćni fajlovi
+novo.txt
+run1.txt
+run2.txt
+run3.txt
+tabelu za Dataset B.txt
+
+# Prazan lokalni sentinel fajl
+.codex
+
+# IDE i OS fajlovi
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db

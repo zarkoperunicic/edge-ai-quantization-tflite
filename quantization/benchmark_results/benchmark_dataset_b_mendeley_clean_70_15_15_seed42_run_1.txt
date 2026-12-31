@@ -1,0 +1,56 @@
+Dataset: B
+Split root: SPLIT_mendeley_clean_70_15_15_seed42
+Classes: ['Black Rot', 'ESCA', 'Healthy', 'Leaf Blight']
+Test samples: 360
+
+==============================
+MODEL: FP32_TFLITE
+Path : artifacts\dataset_b\tflite\dataset_b_baseline_fp32.tflite
+Size : 8.47 MB
+Latency avg : 3.78 ms
+Latency p50 : 3.67 ms
+Latency p95 : 4.51 ms
+RAM peak    : 362.9 MB (RSS)
+Test accuracy: 0.8944  (N=360)
+
+==============================
+MODEL: FP16_PTQ
+Path : artifacts\dataset_b\tflite\dataset_b_baseline_fp16_ptq.tflite
+Size : 4.26 MB
+Latency avg : 3.76 ms
+Latency p50 : 3.64 ms
+Latency p95 : 4.49 ms
+RAM peak    : 385.4 MB (RSS)
+Test accuracy: 0.8944  (N=360)
+
+==============================
+MODEL: INT8_DYNAMIC
+Path : artifacts\dataset_b\tflite\dataset_b_baseline_int8_dynamic.tflite
+Size : 2.39 MB
+Latency avg : 59.70 ms
+Latency p50 : 58.95 ms
+Latency p95 : 91.05 ms
+RAM peak    : 377.2 MB (RSS)
+Test accuracy: 0.8889  (N=360)
+
+==============================
+MODEL: INT8_FULL_PTQ
+Path : artifacts\dataset_b\tflite\dataset_b_baseline_int8_full_ptq.tflite
+Size : 2.59 MB
+Latency avg : 3.07 ms
+Latency p50 : 2.94 ms
+Latency p95 : 3.78 ms
+RAM peak    : 365.6 MB (RSS)
+Test accuracy: 0.8861  (N=360)
+
+==============================
+MODEL: QAT_INT8
+Path : artifacts\dataset_b\dataset_b_qat_int8.tflite
+Size : 2.59 MB
+Latency avg : 3.02 ms
+Latency p50 : 2.91 ms
+Latency p95 : 3.61 ms
+RAM peak    : 359.8 MB (RSS)
+Test accuracy: 0.9000  (N=360)
+
+Done.
