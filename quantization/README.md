@@ -13,7 +13,7 @@ Each summary averages five benchmark runs. The plots omit dynamic-range INT8 bec
 
 ## Rebuild the summaries from the logs
 
-Run the commands below from `quantization/` in a Python 3.10 environment. The requirements specify minimum versions. Record the versions you use when comparing runs.
+Run the commands below from `quantization/` in a Python 3.10 environment. The requirements specify minimum versions. See the [software environment](../README.md#software-environment) for the versions used in the experiments.
 
 ```bash
 python -m pip install -r requirements.txt
@@ -66,4 +66,4 @@ python 03_confusion_matrix_tflite.py
 
 The benchmark prints results to the console. To repeat the analysis, save each run separately using the filenames in [benchmark_results](benchmark_results/) as examples. Use a separate input directory and pass it to `05_tradeoff_analysis.py` with `--input-dir`. Review local paths before sharing new logs.
 
-See the [project overview](../README.md) for the benchmark settings, results and limitations.
+See the [experimental setup](../README.md#experimental-setup) for the laptop specifications and benchmark settings.

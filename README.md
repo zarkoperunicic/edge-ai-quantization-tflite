@@ -67,21 +67,41 @@ because its high latency would compress the horizontal scale.
 
 | Parameter | Value |
 |---|---|
+| Device | HP 255 G8 Notebook PC |
+| CPU | AMD Ryzen 3 5300U |
+| Physical cores | 4 |
+| Logical threads | 8 |
+| RAM | 8 GB |
+| Operating system | Windows 11 Pro |
 | Architecture | MobileNetV2 |
 | Framework | TensorFlow / TensorFlow Lite |
-| Inference backend | CPU (XNNPACK) |
-| Operating system | Windows 11 |
+| Inference | CPU only, TensorFlow Lite with XNNPACK |
+| GPU acceleration | Disabled |
+| Benchmark threads | 4 |
 | Batch size | 1 |
-| CPU threads | 4 |
 | Warm-up iterations | 50 |
 | Benchmark iterations | 500 |
 | Benchmark runs | 5 |
 | Random seed | 42 |
 
+### Software Environment
+
+The experiments used Python 3.10.11, TensorFlow 2.18.0, Keras 3.8.0,
+NumPy 1.26.4 and psutil 5.9.0.
+
+## Dataset Sources
+
+Both datasets were accessed in May 2026.
+
+- **Dataset A** — [Grapevine Disease Dataset (Original)](https://www.kaggle.com/datasets/rm1000/grape-disease-dataset-original), Kaggle.
+- **Dataset B** — Shikalgar et al. (2024). [Grape Disease](https://data.mendeley.com/datasets/wkymf8bhcg/1), Mendeley Data, Version 1.
+  DOI [10.17632/wkymf8bhcg.1](https://doi.org/10.17632/wkymf8bhcg.1). Licensed under CC BY 4.0.
+
 ## Data Preparation
 
 Both datasets were checked for exact and near-duplicate images
 before being split into training, validation and test sets.
+The counts below refer to the cleaned datasets used in the experiments.
 
 | Dataset | Training | Validation | Test | Total |
 |---|---:|---:|---:|---:|
@@ -113,7 +133,7 @@ To train the models, follow the [data preparation guide](data_preparation/README
 
 ## Limitations
 
-- Benchmarks were conducted in a desktop CPU environment.
+- Benchmarks ran on a single laptop CPU with GPU acceleration disabled.
   Performance may differ on embedded and mobile devices.
 - Quantization-aware training was evaluated only on Dataset B.
 - Raw datasets and trained models are excluded due to their size.

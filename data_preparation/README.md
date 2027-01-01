@@ -1,6 +1,6 @@
 # Preparing the image datasets
 
-The preparation scripts identify exact and near duplicates before splitting the images by class. The repository includes reports and manifests. Supply the images locally and run the scripts from `data_preparation/`.
+The preparation scripts identify exact and near duplicates before splitting the images by class. The repository includes reports and manifests. Download the images from the [original dataset sources](../README.md#dataset-sources) and run the scripts from `data_preparation/`.
 
 ```bash
 python -m pip install Pillow
