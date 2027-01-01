@@ -23,6 +23,11 @@ performance and computational efficiency.
 ## Results
 
 Results are averaged across five independent benchmark runs.
+The Pareto front identifies models for which no other variant improves
+accuracy or p95 latency without worsening the other metric. The charts
+show accuracy changes relative to FP32 in percentage points (pp).
+Dynamic INT8 is included in the analysis but omitted from the charts
+because its high latency would compress the horizontal scale.
 
 ### Dataset A — Kaggle
 
@@ -33,6 +38,8 @@ Results are averaged across five independent benchmark runs.
 | INT8 Dynamic | 98.84 | 93.34 | 2.39 |
 | INT8 Full PTQ | 98.72 | 3.56 | 2.59 |
 
+![Dataset A Pareto front for FP16 PTQ and full INT8 PTQ](quantization/benchmark_results/tradeoff_analysis/dataset_a_pareto_delta_accuracy_vs_p95.png)
+
 ### Dataset B — Mendeley
 
 | Model | Accuracy (%) | P95 Latency (ms) | Size (MB) |
@@ -42,6 +49,8 @@ Results are averaged across five independent benchmark runs.
 | INT8 Dynamic | 88.89 | 90.80 | 2.39 |
 | INT8 Full PTQ | 88.61 | 3.57 | 2.59 |
 | INT8 QAT | 90.00 | 3.58 | 2.59 |
+
+![Dataset B Pareto front for full INT8 PTQ and INT8 QAT](quantization/benchmark_results/tradeoff_analysis/dataset_b_pareto_delta_accuracy_vs_p95.png)
 
 ## Key Findings
 

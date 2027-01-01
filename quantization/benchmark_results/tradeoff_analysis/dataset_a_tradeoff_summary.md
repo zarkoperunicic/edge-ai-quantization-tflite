@@ -1,14 +1,14 @@
 # Dataset A
 
-Vrijednosti u tabeli predstavljaju aritmeticku sredinu preko dostupnih benchmark run-ova.
-Pareto-optimalne varijante (accuracy maks., p95 min.): FP16 PTQ, INT8 full PTQ.
-Za vizuelni prikaz koristi se grafik p95 latencije u odnosu na Razliku u tacnosti (pp).
-Radi bolje citljivosti, iz Pareto grafickog prikaza izostavljena je varijanta INT8 dynamic, jer zbog izrazito visoke p95 latencije znacajno narusava preglednost skale. Ova varijanta je zadrzana u sumarnim tabelama i tekstualnoj interpretaciji rezultata.
-Pored osnovne granice prihvatljivosti od -2 pp, u interpretaciji rezultata dodatna prednost daje se varijantama koje ostaju i unutar strozeg pozeljnog okvira od priblizno -1 pp.
+Metrics are arithmetic means across benchmark runs. Accuracy changes are relative to FP32 and expressed in percentage points (pp). An accuracy loss of at most 2 pp is acceptable. A loss of at most 1 pp is preferred.
 
-| Varijanta | Accuracy (%) | Razlika u tacnosti (pp) | p95 (ms) | Peak RAM (MB) | Model size (MB) | Zadovoljava kriterijum kvaliteta | Pareto-optimalna | Tumacenje |
+The Pareto front maximizes accuracy and minimizes p95 latency. The charts omit dynamic INT8 because its high latency would compress the horizontal scale. The tables and Pareto analysis include all variants.
+
+**Pareto-optimal variants** — FP16 PTQ, INT8 full PTQ
+
+| Model variant | Accuracy (%) | Accuracy change vs. FP32 (pp) | p95 latency (ms) | Peak RAM (MB) | Model size (MB) | Meets accuracy criterion | Pareto optimal | Interpretation |
 |---|---:|---:|---:|---:|---:|---|---|---|
-| FP32 TFLite | 98.96 | 0.00 | 4.45 | 360.1 | 8.47 | da, u strozem okviru | ne | Referentna FP32 varijanta za poredjenje. |
-| FP16 PTQ | 98.96 | 0.00 | 4.34 | 383.3 | 4.26 | da, u strozem okviru | da | Pareto varijanta bez pada accuracy, ali sa manjom ustedom memorije. |
-| INT8 dynamic | 98.84 | -0.12 | 93.34 | 375.7 | 2.39 | da, u strozem okviru | ne | Dominirana zbog izrazito losije p95 latencije. |
-| INT8 full PTQ | 98.72 | -0.24 | 3.56 | 363.7 | 2.59 | da, u strozem okviru | da | Najbrza Pareto varijanta uz mali pad accuracy i malu velicinu modela. |
+| FP32 TFLite | 98.96 | 0.00 | 4.45 | 360.1 | 8.47 | Yes (preferred) | No | Reference model for accuracy and latency. |
+| FP16 PTQ | 98.96 | 0.00 | 4.34 | 383.3 | 4.26 | Yes (preferred) | Yes | Matches FP32 accuracy but reduces model size less than full INT8 PTQ. |
+| INT8 dynamic | 98.84 | -0.12 | 93.34 | 375.7 | 2.39 | Yes (preferred) | No | Dominated by FP32, with much higher p95 latency. |
+| INT8 full PTQ | 98.72 | -0.24 | 3.56 | 363.7 | 2.59 | Yes (preferred) | Yes | Lowest p95 latency, with a small accuracy loss and a smaller model than FP32. |

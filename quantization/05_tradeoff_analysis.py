@@ -36,33 +36,25 @@ DATASET_DISPLAY = {
 }
 
 PLOT_COLORS = {
-    "FP32_TFLITE": "#4C78A8",
-    "FP16_PTQ": "#72B7B2",
-    "INT8_DYNAMIC": "#E45756",
-    "INT8_FULL_PTQ": "#54A24B",
-    "QAT_INT8": "#F58518",
+    "FP32_TFLITE": "#526478",
+    "FP16_PTQ": "#0072B2",
+    "INT8_DYNAMIC": "#A34474",
+    "INT8_FULL_PTQ": "#C45211",
+    "QAT_INT8": "#007B68",
 }
 
 PLOT_EXCLUDED_MODELS = {"INT8_DYNAMIC"}
-PLOT_FIGSIZE = (6.23, 4.35)
-ANNOTATION_FONT_SIZE = 12
-AXIS_LABEL_FONT_SIZE = 12
-TICK_LABEL_FONT_SIZE = 11
-LEGEND_FONT_SIZE = 10
-
 LABEL_OFFSETS = {
     "dataset_a": {
-        "FP32_TFLITE": (8, 12),
-        "FP16_PTQ": (-10, -12),
-        "INT8_DYNAMIC": (8, 6),
-        "INT8_FULL_PTQ": (8, -18),
+        "FP32_TFLITE": (8, 9),
+        "FP16_PTQ": (-8, -9),
+        "INT8_FULL_PTQ": (10, -8),
     },
     "dataset_b": {
-        "FP32_TFLITE": (-2, 10),
-        "FP16_PTQ": (-10, -12),
-        "INT8_DYNAMIC": (8, 6),
-        "INT8_FULL_PTQ": (8, -1),
-        "QAT_INT8": (8, 0),
+        "FP32_TFLITE": (-8, 9),
+        "FP16_PTQ": (-8, -9),
+        "INT8_FULL_PTQ": (10, 2),
+        "QAT_INT8": (10, -2),
     },
 }
 
@@ -208,10 +200,10 @@ def load_runs(input_dir: Path) -> dict[str, dict[str, list[RunMetrics]]]:
 
 def quality_label(delta_accuracy_pp: float) -> str:
     if delta_accuracy_pp >= -1.0:
-        return "da, u strozem okviru"
+        return "Yes (preferred)"
     if delta_accuracy_pp >= -2.0:
-        return "da"
-    return "ne"
+        return "Yes"
+    return "No"
 
 
 def is_pareto_optimal(rows: list[SummaryRow], current: SummaryRow) -> bool:
@@ -233,18 +225,20 @@ def is_pareto_optimal(rows: list[SummaryRow], current: SummaryRow) -> bool:
 
 def build_interpretation(row: SummaryRow, baseline_accuracy_pct: float, baseline_p95_ms: float) -> str:
     if row.model_name == "FP32_TFLITE":
-        return "Referentna FP32 varijanta za poredjenje."
+        return "Reference model for accuracy and latency."
     if row.pareto_optimal and row.model_name == "INT8_FULL_PTQ":
-        return "Najbrza Pareto varijanta uz mali pad accuracy i malu velicinu modela."
+        return "Lowest p95 latency, with a small accuracy loss and a smaller model than FP32."
     if row.pareto_optimal and row.model_name == "QAT_INT8":
-        return "Pareto varijanta sa najboljim odnosom accuracy i p95 latencije."
+        return "Highest accuracy, with p95 latency close to that of full INT8 PTQ."
     if row.pareto_optimal and row.model_name == "FP16_PTQ":
-        return "Pareto varijanta bez pada accuracy, ali sa manjom ustedom memorije."
+        return "Matches FP32 accuracy but reduces model size less than full INT8 PTQ."
     if row.p95_ms > baseline_p95_ms * 2:
-        return "Dominirana zbog izrazito losije p95 latencije."
+        return "Dominated by FP32, with much higher p95 latency."
     if row.accuracy_pct < baseline_accuracy_pct and row.p95_ms >= baseline_p95_ms:
-        return "Dominirana bez jasne prednosti u odnosu na bolje varijante."
-    return "Kompromis postoji, ali nije medju najboljim Pareto tackama."
+        return "Less accurate than FP32 with no latency reduction."
+    if row.pareto_optimal:
+        return "On the Pareto front for accuracy and p95 latency."
+    return "Another variant improves one metric without worsening the other."
 
 
 def summarize_dataset(dataset_key: str, dataset_runs: dict[str, list[RunMetrics]]) -> list[SummaryRow]:
@@ -288,92 +282,60 @@ def summarize_dataset(dataset_key: str, dataset_runs: dict[str, list[RunMetrics]
     return rows
 
 
+SUMMARY_COLUMNS = (
+    "Model variant", "Accuracy (%)", "Accuracy change vs. FP32 (pp)",
+    "p95 latency (ms)", "Peak RAM (MB)", "Model size (MB)",
+    "Meets accuracy criterion", "Pareto optimal", "Interpretation",
+)
+
+
+def summary_cells(row: SummaryRow) -> tuple[str, ...]:
+    return (
+        row.model_label,
+        f"{row.accuracy_pct:.2f}",
+        f"{row.delta_accuracy_pp:.2f}",
+        f"{row.p95_ms:.2f}",
+        f"{row.peak_ram_mb:.1f}",
+        f"{row.model_size_mb:.2f}",
+        row.quality_label,
+        "Yes" if row.pareto_optimal else "No",
+        row.interpretation,
+    )
+
+
 def write_csv(rows: list[SummaryRow], output_path: Path) -> None:
-    fieldnames = [
-        "Varijanta",
-        "Accuracy (%)",
-        "Razlika u tacnosti (pp)",
-        "p95 (ms)",
-        "Peak RAM (MB)",
-        "Model size (MB)",
-        "Zadovoljava kriterijum kvaliteta",
-        "Pareto-optimalna",
-        "Tumacenje",
-    ]
     with output_path.open("w", encoding="utf-8", newline="") as handle:
-        writer = csv.DictWriter(handle, fieldnames=fieldnames)
-        writer.writeheader()
-        for row in rows:
-            writer.writerow(
-                {
-                    "Varijanta": row.model_label,
-                    "Accuracy (%)": f"{row.accuracy_pct:.2f}",
-                    "Razlika u tacnosti (pp)": f"{row.delta_accuracy_pp:.2f}",
-                    "p95 (ms)": f"{row.p95_ms:.2f}",
-                    "Peak RAM (MB)": f"{row.peak_ram_mb:.1f}",
-                    "Model size (MB)": f"{row.model_size_mb:.2f}",
-                    "Zadovoljava kriterijum kvaliteta": row.quality_label,
-                    "Pareto-optimalna": "da" if row.pareto_optimal else "ne",
-                    "Tumacenje": row.interpretation,
-                }
-            )
+        writer = csv.writer(handle, lineterminator="\n")
+        writer.writerow(SUMMARY_COLUMNS)
+        writer.writerows(summary_cells(row) for row in rows)
 
 
 def markdown_table(rows: list[SummaryRow]) -> str:
-    header = (
-        "| Varijanta | Accuracy (%) | Razlika u tacnosti (pp) | p95 (ms) | Peak RAM (MB) | "
-        "Model size (MB) | Zadovoljava kriterijum kvaliteta | Pareto-optimalna | Tumacenje |"
-    )
-    separator = (
-        "|---|---:|---:|---:|---:|---:|---|---|---|"
-    )
-    body = []
-    for row in rows:
-        body.append(
-            "| "
-            + " | ".join(
-                [
-                    row.model_label,
-                    f"{row.accuracy_pct:.2f}",
-                    f"{row.delta_accuracy_pp:.2f}",
-                    f"{row.p95_ms:.2f}",
-                    f"{row.peak_ram_mb:.1f}",
-                    f"{row.model_size_mb:.2f}",
-                    row.quality_label,
-                    "da" if row.pareto_optimal else "ne",
-                    row.interpretation,
-                ]
-            )
-            + " |"
-        )
+    header = "| " + " | ".join(SUMMARY_COLUMNS) + " |"
+    separator = "|---|---:|---:|---:|---:|---:|---|---|---|"
+    body = ["| " + " | ".join(summary_cells(row)) + " |" for row in rows]
     return "\n".join([header, separator, *body])
 
 
+REPORT_NOTES = (
+    "Metrics are arithmetic means across benchmark runs. Accuracy changes are relative "
+    "to FP32 and expressed in percentage points (pp). An accuracy loss of at most "
+    "2 pp is acceptable. A loss of at most 1 pp is preferred.\n\n"
+    "The Pareto front maximizes accuracy and minimizes p95 latency. "
+    "The charts omit dynamic INT8 because its high latency would compress the horizontal "
+    "scale. The tables and Pareto analysis include all variants."
+)
+
+
+def dataset_report(rows: list[SummaryRow]) -> str:
+    labels = ", ".join(row.model_label for row in rows if row.pareto_optimal)
+    return f"**Pareto-optimal variants** — {labels}\n\n{markdown_table(rows)}\n"
+
+
 def write_markdown(dataset_key: str, rows: list[SummaryRow], output_path: Path) -> None:
-    pareto_labels = [row.model_label for row in rows if row.pareto_optimal]
-    excluded_labels = [row.model_label for row in rows if row.model_name in PLOT_EXCLUDED_MODELS]
-    intro_lines = [
-        f"# {DATASET_DISPLAY.get(dataset_key, dataset_key)}",
-        "",
-        "Vrijednosti u tabeli predstavljaju aritmeticku sredinu preko dostupnih benchmark run-ova.",
-        f"Pareto-optimalne varijante (accuracy maks., p95 min.): {', '.join(pareto_labels)}.",
-        "Za vizuelni prikaz koristi se grafik p95 latencije u odnosu na Razliku u tacnosti (pp).",
-        (
-            "Radi bolje citljivosti, iz Pareto grafickog prikaza izostavljena je varijanta "
-            f"{', '.join(excluded_labels)}, jer zbog izrazito visoke p95 latencije znacajno "
-            "narusava preglednost skale. Ova varijanta je zadrzana u sumarnim tabelama i "
-            "tekstualnoj interpretaciji rezultata."
-        ),
-        (
-            "Pored osnovne granice prihvatljivosti od -2 pp, u interpretaciji rezultata "
-            "dodatna prednost daje se varijantama koje ostaju i unutar strozeg pozeljnog "
-            "okvira od priblizno -1 pp."
-        ),
-        "",
-        markdown_table(rows),
-        "",
-    ]
-    output_path.write_text("\n".join(intro_lines), encoding="utf-8")
+    title = DATASET_DISPLAY.get(dataset_key, dataset_key)
+    report = f"# {title}\n\n{REPORT_NOTES}\n\n{dataset_report(rows)}"
+    output_path.write_text(report, encoding="utf-8", newline="\n")
 
 
 def get_label_offset(dataset_key: str, model_name: str) -> tuple[int, int]:
@@ -410,8 +372,11 @@ def save_plot(
     output_path: Path,
     x_limits: tuple[float, float],
 ) -> None:
-    plt.rcParams["font.family"] = "DejaVu Sans"
-    fig, ax = plt.subplots(figsize=PLOT_FIGSIZE)
+    fig, ax = plt.subplots(figsize=(8.4, 4.8))
+    ax.set_title(
+        f"{DATASET_DISPLAY.get(dataset_key, dataset_key)} — Accuracy and latency",
+        loc="left", fontsize=15, fontweight="bold", color="#203549", pad=14,
+    )
 
     rows_to_plot = get_rows_to_plot(rows)
     pareto_rows = [row for row in rows_to_plot if row.pareto_optimal]
@@ -421,7 +386,7 @@ def save_plot(
         ax.scatter(
             row.p95_ms,
             row.delta_accuracy_pp,
-            s=120,
+            s=92,
             color=PLOT_COLORS.get(row.model_name, "#4C78A8"),
             edgecolors="black" if row.pareto_optimal else "white",
             linewidths=1.5 if row.pareto_optimal else 0.8,
@@ -434,7 +399,8 @@ def save_plot(
             (row.p95_ms, row.delta_accuracy_pp),
             textcoords="offset points",
             xytext=(offset_x, offset_y),
-            fontsize=ANNOTATION_FONT_SIZE,
+            fontsize=11,
+            color="#203549",
             ha=horizontal_align,
             va=vertical_align,
         )
@@ -443,7 +409,7 @@ def save_plot(
         ax.plot(
             [row.p95_ms for row in pareto_rows_sorted],
             [row.delta_accuracy_pp for row in pareto_rows_sorted],
-            color="#222222",
+            color="#263D54",
             linestyle="--",
             linewidth=1.5,
             zorder=2,
@@ -451,39 +417,32 @@ def save_plot(
         )
 
     ax.axhline(
-        y=-2.0,
-        color="#7A7A7A",
-        linestyle=":",
-        linewidth=1.2,
-        label="Granica prihvatljivosti (-2 pp)",
+        -1.0, color="#39776E", linestyle="-.", linewidth=1.4,
+        label="Preferred (−1 pp)",
     )
     ax.axhline(
-        y=-1.0,
-        color="#A0A0A0",
-        linestyle="-.",
-        linewidth=1.2,
-        label="Stroži pozeljni okvir (~-1 pp)",
+        -2.0, color="#995034", linestyle=":", linewidth=1.8,
+        label="Acceptance limit (−2 pp)",
     )
 
-    x_values = [row.p95_ms for row in rows_to_plot]
     y_values = [row.delta_accuracy_pp for row in rows_to_plot]
     y_min = min(min(y_values) - 0.2, -2.2)
-    y_max = max(max(y_values) + 0.2, 0.7)
+    y_max = max(max(y_values) + 0.2, 0.8)
 
     ax.set_xlim(*x_limits)
     ax.set_ylim(y_min, y_max)
-    ax.set_xlabel("p95 latencija (ms)")
-    ax.set_ylabel("Razlika u tacnosti (pp)")
-    ax.xaxis.label.set_size(AXIS_LABEL_FONT_SIZE)
-    ax.yaxis.label.set_size(AXIS_LABEL_FONT_SIZE)
-    ax.tick_params(axis="both", labelsize=TICK_LABEL_FONT_SIZE)
-    ax.grid(True, linestyle=":", linewidth=0.8, alpha=0.6)
+    ax.set_xlabel("Mean p95 inference latency (ms)", fontsize=12, labelpad=8)
+    ax.set_ylabel("Accuracy change vs. FP32 (pp)", fontsize=12, labelpad=8)
+    ax.tick_params(labelsize=10, colors="#394C60", length=0, pad=6)
+    for side in ("top", "right"):
+        ax.spines[side].set_visible(False)
+    for side in ("left", "bottom"):
+        ax.spines[side].set_color("#A9B6C2")
+    ax.grid(color="#E1E7ED", linewidth=0.7)
     ax.set_axisbelow(True)
     ax.legend(
-        frameon=False,
-        loc="lower left",
-        bbox_to_anchor=(0.0, 0.08),
-        fontsize=LEGEND_FONT_SIZE,
+        frameon=False, loc="upper center", bbox_to_anchor=(0.5, -0.21),
+        ncol=3, fontsize=10, handlelength=3,
     )
 
     fig.tight_layout()
@@ -492,21 +451,11 @@ def save_plot(
 
 
 def write_combined_summary(all_rows: dict[str, list[SummaryRow]], output_path: Path) -> None:
-    lines = ["# Sumarna analiza kompromisa", ""]
-    for dataset_key in sorted(all_rows):
-        rows = all_rows[dataset_key]
-        best_labels = [row.model_label for row in rows if row.pareto_optimal]
-        lines.append(f"## {DATASET_DISPLAY.get(dataset_key, dataset_key)}")
-        lines.append("")
-        lines.append(
-            "Pareto-optimalne varijante prema accuracy i p95 latenciji: "
-            + ", ".join(best_labels)
-            + "."
-        )
-        lines.append("")
-        lines.append(markdown_table(rows))
-        lines.append("")
-    output_path.write_text("\n".join(lines), encoding="utf-8")
+    sections = ["# Accuracy–latency trade-offs", REPORT_NOTES]
+    for dataset_key, rows in sorted(all_rows.items()):
+        title = DATASET_DISPLAY.get(dataset_key, dataset_key)
+        sections.append(f"## {title}\n\n{dataset_report(rows)}".rstrip())
+    output_path.write_text("\n\n".join(sections) + "\n", encoding="utf-8", newline="\n")
 
 
 def main():
